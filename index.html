@@ -424,8 +424,9 @@
 
         <!-- LOBBY SCREEN -->
         <div id="lobbyArea">
-            <svg viewBox="0 0 22 25" width="100" height="100" style="fill:currentColor; margin: 0 auto 10px; display: block; filter: drop-shadow(4px 4px 0px rgba(0,0,0,0.2));">
-                <path d="M7,0h8v1h-8z M5,1h12v1h-12z M4,2h14v1h-14z M3,3h4v1h-4z M8,3h11v1h-11z M3,4h17v1h-17z M3,5h6v1h-6z M11,5h9v1h-9z M3,6h7v1h-7z M13,6h7v1h-7z M3,7h3v1h-3z M8,7h2v1h-2z M15,7h5v1h-5z M3,8h2v1h-2z M8,8h2v1h-2z M16,8h4v1h-4z M8,9h2v1h-2z M16,9h4v1h-4z M9,10h3v1h-3z M16,10h4v1h-4z M10,11h3v1h-3z M16,11h3v1h-3z M11,12h3v1h-3z M16,12h3v1h-3z M11,13h7v1h-7z M10,14h7v1h-7z M8,15h8v1h-8z M7,16h8v1h-8z M6,17h4v1h-4z M12,17h3v1h-3z M4,18h5v1h-5z M13,18h3v1h-3z M3,19h5v1h-5z M14,19h3v1h-3z M2,20h6v1h-6z M15,20h3v1h-3z M1,21h7v1h-7z M15,21h4v1h-4z M1,22h18v1h-18z M2,23h16v1h-16z M4,24h12v1h-12z" />
+            <svg viewBox="0 0 32 32" width="100" height="100" shape-rendering="crispEdges" style="margin: 0 auto 10px; display: block; filter: drop-shadow(4px 4px 0px rgba(0,0,0,0.2));" aria-label="Naja">
+                <path fill="currentColor" d="M18,3h7v1h-7zM10,4h6v1h-6zM17,4h9v1h-9zM10,5h6v1h-6zM17,5h4v1h-4zM23,5h4v1h-4zM9,6h3v1h-3zM17,6h11v1h-11zM9,7h2v1h-2zM13,7h3v1h-3zM17,7h11v1h-11zM30,7h1v1h-1zM9,8h2v1h-2zM13,8h3v1h-3zM18,8h6v1h-6zM28,8h2v1h-2zM9,9h1v1h-1zM12,9h4v1h-4zM30,9h1v1h-1zM8,10h2v1h-2zM12,10h4v1h-4zM18,10h2v1h-2zM8,11h3v1h-3zM12,11h4v1h-4zM18,11h2v1h-2zM8,12h3v1h-3zM12,12h3v1h-3zM17,12h2v1h-2zM9,13h2v1h-2zM12,13h3v1h-3zM17,13h2v1h-2zM9,14h6v1h-6zM17,14h2v1h-2zM9,15h3v1h-3zM15,15h5v1h-5zM10,16h3v1h-3zM14,16h7v1h-7zM10,17h11v1h-11zM12,18h10v1h-10zM14,19h1v1h-1zM16,19h6v1h-6zM16,20h6v1h-6zM16,21h6v1h-6zM16,22h6v1h-6zM15,23h7v1h-7zM7,24h14v1h-14zM4,25h18v1h-18zM3,26h5v1h-5zM10,26h13v1h-13zM3,27h20v1h-20zM4,28h18v1h-18zM7,29h12v1h-12z" />
+                <path fill="var(--bg-color)" d="M17,3h1v1h-1zM16,4h1v1h-1zM16,5h1v1h-1zM21,5h2v1h-2zM12,6h5v1h-5zM11,7h2v1h-2zM16,7h1v1h-1zM11,8h2v1h-2zM16,8h2v1h-2zM24,8h3v1h-3zM10,9h2v1h-2zM16,9h4v1h-4zM10,10h2v1h-2zM16,10h2v1h-2zM11,11h1v1h-1zM16,11h2v1h-2zM11,12h1v1h-1zM15,12h2v1h-2zM11,13h1v1h-1zM15,13h2v1h-2zM15,14h2v1h-2zM12,15h3v1h-3zM13,16h1v1h-1zM8,26h2v1h-2z" />
             </svg>
             <h1>THE LIFE SNAKE</h1>
             <p class="subtitle">"A vida cobra"</p>
@@ -503,9 +504,11 @@
         };
         
         let db = null;
-        if (firebaseConfig.apiKey !== "COLE_SUA_API_KEY_AQUI") {
-            firebase.initializeApp(firebaseConfig);
-            db = firebase.database();
+        if (typeof firebase !== "undefined" && firebaseConfig.apiKey !== "COLE_SUA_API_KEY_AQUI") {
+            try {
+                firebase.initializeApp(firebaseConfig);
+                db = firebase.database();
+            } catch (e) { console.warn("Firebase indisponível, jogando offline.", e); }
         } else {
             console.warn("⚠️ Firebase não configurado. O jogo rodará offline (dados não serão salvos).");
         }
@@ -638,6 +641,23 @@
             gain.connect(audioCtx.destination);
             osc.start();
             osc.stop(audioCtx.currentTime + 0.3);
+        }
+
+        // "nhac": duas mordidinhas rápidas
+        function soundNhac() {
+            if (!audioCtx || audioCtx.state !== 'running') return;
+            playTone(520, 'square', 0.05, 0.06);
+            setTimeout(() => playTone(760, 'square', 0.06, 0.05), 55);
+        }
+        // "plim": comida especial
+        function soundPlim() {
+            if (!audioCtx || audioCtx.state !== 'running') return;
+            playTone(1568, 'sine', 0.25, 0.12);
+            setTimeout(() => playTone(2093, 'sine', 0.35, 0.10), 70);
+        }
+        function soundRecorde() {
+            if (!audioCtx || audioCtx.state !== 'running') return;
+            [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => playTone(f, 'square', 0.14, 0.06), i * 80));
         }
 
         function soundGameOver() {
@@ -869,6 +889,7 @@
             isPaused      = false;
             isGameRunning = false;
             isGameOver    = false;
+            fx.morte      = null;
 
             document.getElementById('pauseOverlay').style.display = 'none';
             gameArea.style.display  = 'none';
@@ -1003,6 +1024,19 @@
         let spiderMoveIntervalId = null;
         let floatingTexts = [];
         let foodsEaten = 0;
+
+        // Juices: partículas, calombinho que desce pelo corpo, boca, piscada, morte e recorde
+        const fx = {
+            particulas: [],
+            calombos: [],
+            bocaAte: 0,
+            piscaEm: 0,
+            piscaAte: 0,
+            morte: null,
+            recordeInicial: 0,
+            recordeBatido: false,
+            ultimo: 0
+        };
         const SPIDER_MIN_FOODS = 5;
 
         let isPaused        = false;
@@ -1032,6 +1066,13 @@
             spider = null;
             floatingTexts = [];
             foodsEaten = 0;
+            fx.particulas = [];
+            fx.calombos = [];
+            fx.morte = null;
+            fx.bocaAte = 0;
+            fx.piscaEm = performance.now() + 2500;
+            fx.recordeInicial = ranking.reduce((m, r) => Math.max(m, Number(r.score) || 0), 0);
+            fx.recordeBatido = false;
             const cfg = SPEED_MAP[selectedSpeed] || SPEED_MAP.medium;
             gameSpeed    = cfg.initial;
             gameSpeedMin = cfg.min;
@@ -1141,7 +1182,7 @@
             soundEat();
             score += 500;
             updateScoreUI();
-            floatingTexts.push({ x: spider.x * GRID_SIZE, y: spider.y * GRID_SIZE, text: "+500", life: 30 });
+            comeu(spider, '+500');
             removeSpider();
             clearTimeout(spiderRemoveTimerId);
             scheduleSpider();
@@ -1161,8 +1202,71 @@
             food = candidate;
         }
 
+        function agora() { return performance.now(); }
+
+        function comeu(alvo, texto) {
+            const cx = alvo.x * GRID_SIZE + GRID_SIZE / 2, cy = alvo.y * GRID_SIZE + GRID_SIZE / 2;
+            floatingTexts.push({ x: alvo.x * GRID_SIZE, y: alvo.y * GRID_SIZE, text: texto, nasceu: agora() });
+            fx.bocaAte = agora() + 160;
+            fx.calombos.push(0);
+            for (let i = 0; i < 10; i++) {
+                const a = (i / 10) * Math.PI * 2 + Math.random() * 0.4;
+                const v = 60 + Math.random() * 80;
+                fx.particulas.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vida: 0.45, max: 0.45, tam: 3 });
+            }
+            checarRecorde();
+        }
+
+        function checarRecorde() {
+            if (fx.recordeBatido || fx.recordeInicial <= 0 || score <= fx.recordeInicial) return;
+            fx.recordeBatido = true;
+            soundRecorde();
+            floatingTexts.push({ x: canvas.width / 2 - GRID_SIZE / 2, y: canvas.height / 2, text: 'NOVO RECORDE!', nasceu: agora(), grande: true });
+            for (let i = 0; i < 60; i++) {
+                fx.particulas.push({ x: Math.random() * canvas.width, y: -10 - Math.random() * 60,
+                    vx: (Math.random() - 0.5) * 40, vy: 80 + Math.random() * 120, vida: 1.6, max: 1.6, tam: 4, g: 60 });
+            }
+        }
+
+        // Peças da cabeça desenhadas num quadrado 20x20 "olhando pra direita" e giradas pra direção real
+        function retanguloNaDirecao(hx, hy, u, v, w, h) {
+            // u = pra frente, v = pro lado
+            if (dx === 1)  return [hx + u, hy + v, w, h];
+            if (dx === -1) return [hx + GRID_SIZE - u - w, hy + v, w, h];
+            if (dy === 1)  return [hx + v, hy + u, h, w];
+            return [hx + v, hy + GRID_SIZE - u - w, h, w];   // pra cima
+        }
+
         function updateScoreUI() {
             gameScore.innerText = String(score).padStart(5, '0');
+        }
+
+        function quadroAnimado() {
+            requestAnimationFrame(quadroAnimado);
+            if (fx.morte) { animarMorte(); return; }
+            if (isGameRunning && !isPaused) draw();
+        }
+        requestAnimationFrame(quadroAnimado);
+
+        // A cobra se desfaz em quadradinhos, do rabo pra cabeça
+        function animarMorte() {
+            const m = fx.morte;
+            const k = Math.min(1, (agora() - m.inicio) / 650);
+            const resta = Math.ceil(m.segs.length * (1 - k));
+            while (snake.length > resta) {
+                const seg = snake.pop();
+                const cx = seg.x * GRID_SIZE + GRID_SIZE / 2, cy = seg.y * GRID_SIZE + GRID_SIZE / 2;
+                for (let i = 0; i < 4; i++) {
+                    fx.particulas.push({ x: cx - 2, y: cy - 2, vx: (Math.random() - 0.5) * 160, vy: (Math.random() - 0.8) * 160,
+                        vida: 0.7, max: 0.7, tam: 4 + Math.floor(Math.random() * 3), g: 300 });
+                }
+            }
+            draw();
+            if (k >= 1 && agora() - m.inicio > 900) {
+                fx.morte = null;
+                drawGameOverScreen();
+                btnPlayAgain.style.display = 'inline-block';
+            }
         }
 
         function gameLoop() {
@@ -1193,17 +1297,22 @@
 
             snake.unshift(head);
 
+            // o calombinho anda um gomo por passo
+            fx.calombos = fx.calombos.map(c => c + 1).filter(c => c < snake.length);
+
             if (head.x === food.x && head.y === food.y) {
                 score += 20;
                 foodsEaten++;
                 updateScoreUI();
+                comeu(food, '+20');
+                soundNhac();
                 placeFood();
                 if (gameSpeed > gameSpeedMin) gameSpeed -= gameSpeedStep;
             } else if (specialFood && head.x === specialFood.x && head.y === specialFood.y) {
-                soundEat();
+                soundPlim();
                 score += 100;
                 updateScoreUI();
-                floatingTexts.push({ x: specialFood.x * GRID_SIZE, y: specialFood.y * GRID_SIZE, text: "+100", life: 30 });
+                comeu(specialFood, '+100');
                 specialFood = null;
                 clearTimeout(removeSpecialFoodTimerId);
                 scheduleSpecialFood();
@@ -1258,18 +1367,49 @@
                 }
             }
 
-            // Corpo da cobra
+            const t = agora();
+            const dt = fx.ultimo ? Math.min(0.05, (t - fx.ultimo) / 1000) : 0;
+            fx.ultimo = t;
+
+            // Corpo da cobra (igual ao original) + calombinho da comida descendo
             ctx.fillStyle = fgColor;
             snake.forEach(seg => {
                 ctx.fillRect(seg.x * GRID_SIZE + 1, seg.y * GRID_SIZE + 1, GRID_SIZE - 2, GRID_SIZE - 2);
             });
+            fx.calombos.forEach(i => {
+                const seg = snake[i];
+                if (seg) ctx.fillRect(seg.x * GRID_SIZE - 1, seg.y * GRID_SIZE - 1, GRID_SIZE + 2, GRID_SIZE + 2);
+            });
 
             // Cabeça: olhinhos apontando na direção do movimento
-            if (snake.length > 0) {
+            if (snake.length > 0 && !fx.morte) {
                 const head = snake[0];
                 const hx = head.x * GRID_SIZE;
                 const hy = head.y * GRID_SIZE;
+
+                // linguinha bifurcada: sai rapidinho a cada ~1s
+                if (t % 1100 < 240 && t > fx.bocaAte) {
+                    ctx.fillStyle = fgColor;
+                    ctx.fillRect(...retanguloNaDirecao(hx, hy, 19, 9, 6, 2));   // cabo
+                    ctx.fillRect(...retanguloNaDirecao(hx, hy, 25, 7, 2, 2));   // ponta de cima
+                    ctx.fillRect(...retanguloNaDirecao(hx, hy, 27, 5, 2, 2));
+                    ctx.fillRect(...retanguloNaDirecao(hx, hy, 25, 11, 2, 2));  // ponta de baixo
+                    ctx.fillRect(...retanguloNaDirecao(hx, hy, 27, 13, 2, 2));
+                }
+                // boca aberta logo depois de comer (nhac!)
+                if (t < fx.bocaAte) {
+                    ctx.fillStyle = bgColor;
+                    ctx.fillRect(...retanguloNaDirecao(hx, hy, 15, 8, 4, 4));
+                }
+                // piscadinha de vez em quando
+                if (t > fx.piscaEm) { fx.piscaAte = t + 130; fx.piscaEm = t + 2500 + Math.random() * 3000; }
+                const piscando = t < fx.piscaAte;
+
                 ctx.fillStyle = bgColor;
+                if (piscando) {
+                    ctx.fillRect(...retanguloNaDirecao(hx, hy, 13, 5, 3, 1));
+                    ctx.fillRect(...retanguloNaDirecao(hx, hy, 13, 14, 3, 1));
+                } else
                 if (dx === 1) {          // → direita
                     ctx.fillRect(hx + 13, hy + 4,  3, 3);
                     ctx.fillRect(hx + 13, hy + 13, 3, 3);
@@ -1285,17 +1425,39 @@
                 }
             }
 
-            // Textos Flutuantes
+            // Partículas (pedacinhos, quadradinhos e confete)
             ctx.fillStyle = fgColor;
-            ctx.font = 'bold 16px "Courier New", Courier, monospace';
+            for (let i = fx.particulas.length - 1; i >= 0; i--) {
+                const q = fx.particulas[i];
+                q.vida -= dt;
+                if (q.vida <= 0) { fx.particulas.splice(i, 1); continue; }
+                q.x += q.vx * dt; q.y += q.vy * dt;
+                if (q.g) q.vy += q.g * dt; else { q.vx *= 1 - dt * 4; q.vy *= 1 - dt * 4; }
+                ctx.globalAlpha = Math.min(1, (q.vida / q.max) * 2);
+                ctx.fillRect(Math.round(q.x), Math.round(q.y), q.tam, q.tam);
+            }
+            ctx.globalAlpha = 1.0;
+
+            // Textos flutuantes: sobem, dão um pulinho no começo e somem (por tempo, não por quadro)
             ctx.textAlign = 'center';
             for (let i = floatingTexts.length - 1; i >= 0; i--) {
                 const ft = floatingTexts[i];
-                ctx.globalAlpha = ft.life / 30;
-                ctx.fillText(ft.text, ft.x + GRID_SIZE/2, ft.y);
-                ft.y -= 1;
-                ft.life--;
-                if (ft.life <= 0) floatingTexts.splice(i, 1);
+                const idade = (t - (ft.nasceu || t)) / 1000;
+                const dur = ft.grande ? 1.6 : 0.8;
+                if (idade > dur) { floatingTexts.splice(i, 1); continue; }
+                const pulo = idade < 0.12 ? 1 + (idade / 0.12) * 0.4 : Math.max(1, 1.4 - (idade - 0.12) * 4);
+                ctx.save();
+                ctx.translate(ft.x + GRID_SIZE / 2, ft.y - (ft.grande ? 0 : idade * 40));
+                ctx.scale(pulo, pulo);
+                ctx.globalAlpha = idade > dur * 0.7 ? 1 - (idade - dur * 0.7) / (dur * 0.3) : 1;
+                ctx.font = ft.grande ? 'bold 30px "Courier New", Courier, monospace' : 'bold 16px "Courier New", Courier, monospace';
+                if (ft.grande) {
+                    const w = ctx.measureText(ft.text).width + 24;
+                    ctx.fillStyle = fgColor; ctx.fillRect(-w / 2, -24, w, 40);
+                    ctx.fillStyle = bgColor;
+                } else ctx.fillStyle = fgColor;
+                ctx.fillText(ft.text, 0, 4);
+                ctx.restore();
             }
             ctx.globalAlpha = 1.0;
         }
@@ -1363,11 +1525,8 @@
                 if (ranking.length > 10) ranking.length = 10;
             }
 
-            // Pequeno delay para o flash aparecer antes do game over screen
-            setTimeout(() => {
-                drawGameOverScreen();
-                btnPlayAgain.style.display = 'inline-block';
-            }, 130);
+            // A cobra se desfaz (animarMorte) e só depois aparece o game over
+            fx.morte = { inicio: agora(), segs: snake.slice() };
         }
 
         // =====================================================================
