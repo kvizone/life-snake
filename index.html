@@ -270,6 +270,81 @@
 
         .scrap-author { font-weight: bold; }
 
+        /* ===== Tela inicial: versão Arcade ===== */
+        .arcade-tela {
+            position: relative;
+            margin: 48px 0 28px;
+            padding: 30px 20px 22px;
+            border: 4px solid var(--fg-color);
+            box-shadow: 8px 8px 0 var(--fg-color);
+            text-align: left;
+            background-image: repeating-linear-gradient(0deg, rgba(0, 76, 61, 0.05) 0 2px, transparent 2px 4px);
+        }
+        body.dark-mode .arcade-tela { background-image: repeating-linear-gradient(0deg, rgba(255, 234, 249, 0.06) 0 2px, transparent 2px 4px); }
+        .arcade-tag {
+            position: absolute;
+            top: -15px;
+            left: 18px;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            background: var(--fg-color);
+            color: var(--bg-color);
+        }
+        .arcade-topo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .arcade-tela h1 {
+            margin: 0;
+            font-size: 2.6rem;
+            line-height: 0.95;
+            letter-spacing: -1px;
+            text-shadow: none;
+        }
+        .naja-logo {
+            width: 110px;
+            height: 110px;
+            flex: none;
+            filter: drop-shadow(4px 4px 0px rgba(0,0,0,0.18));
+        }
+        .arcade-tela .subtitle {
+            margin: 10px 0 22px;
+            text-transform: none;
+            font-weight: normal;
+        }
+        .arcade-tela #playerNameInput { width: 100%; margin: 0 0 12px; letter-spacing: 3px; }
+        .arcade-tela .speed-selector { width: 100%; margin: 0 0 16px; }
+        .arcade-tela .speed-btn {
+            padding: 6px 4px 5px;
+            font-size: 0.85rem;
+            border-width: 2px;
+            border-right-width: 0;
+        }
+        .arcade-tela .speed-btn:last-child { border-right-width: 2px; }
+        .arcade-tela #btnStart {
+            width: 100%;
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 5px;
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+        }
+        #rankingBox h3, #scrapBox h3 { letter-spacing: 2px; }
+        .rank-item { padding: 7px 6px; }
+        .rank-item.rank-ouro {
+            background: var(--fg-color);
+            color: var(--bg-color);
+            border-bottom: none;
+        }
+        .scrap-item {
+            border-left: 4px solid currentColor;
+            padding: 4px 10px;
+            text-transform: none;
+        }
+
         /* Game Screen */
         #gameArea {
             display: none;
@@ -424,12 +499,18 @@
 
         <!-- LOBBY SCREEN -->
         <div id="lobbyArea">
-            <svg viewBox="0 0 32 32" width="100" height="100" shape-rendering="crispEdges" style="margin: 0 auto 10px; display: block; filter: drop-shadow(4px 4px 0px rgba(0,0,0,0.2));" aria-label="Naja">
+            <div class="arcade-tela">
+                <span class="arcade-tag">1 PLAYER</span>
+                <div class="arcade-topo">
+                    <h1>THE<br>LIFE<br>SNAKE</h1>
+                    <svg viewBox="0 0 32 32" width="100" height="100" shape-rendering="crispEdges" class="naja-logo" aria-label="Naja">
+                    <g transform="translate(32,0) scale(-1,1)">
                 <path fill="currentColor" d="M18,3h7v1h-7zM10,4h6v1h-6zM17,4h9v1h-9zM10,5h6v1h-6zM17,5h4v1h-4zM23,5h4v1h-4zM9,6h3v1h-3zM17,6h11v1h-11zM9,7h2v1h-2zM13,7h3v1h-3zM17,7h11v1h-11zM30,7h1v1h-1zM9,8h2v1h-2zM13,8h3v1h-3zM18,8h6v1h-6zM28,8h2v1h-2zM9,9h1v1h-1zM12,9h4v1h-4zM30,9h1v1h-1zM8,10h2v1h-2zM12,10h4v1h-4zM18,10h2v1h-2zM8,11h3v1h-3zM12,11h4v1h-4zM18,11h2v1h-2zM8,12h3v1h-3zM12,12h3v1h-3zM17,12h2v1h-2zM9,13h2v1h-2zM12,13h3v1h-3zM17,13h2v1h-2zM9,14h6v1h-6zM17,14h2v1h-2zM9,15h3v1h-3zM15,15h5v1h-5zM10,16h3v1h-3zM14,16h7v1h-7zM10,17h11v1h-11zM12,18h10v1h-10zM14,19h1v1h-1zM16,19h6v1h-6zM16,20h6v1h-6zM16,21h6v1h-6zM16,22h6v1h-6zM15,23h7v1h-7zM7,24h14v1h-14zM4,25h18v1h-18zM3,26h5v1h-5zM10,26h13v1h-13zM3,27h20v1h-20zM4,28h18v1h-18zM7,29h12v1h-12z" />
                 <path fill="var(--bg-color)" d="M17,3h1v1h-1zM16,4h1v1h-1zM16,5h1v1h-1zM21,5h2v1h-2zM12,6h5v1h-5zM11,7h2v1h-2zM16,7h1v1h-1zM11,8h2v1h-2zM16,8h2v1h-2zM24,8h3v1h-3zM10,9h2v1h-2zM16,9h4v1h-4zM10,10h2v1h-2zM16,10h2v1h-2zM11,11h1v1h-1zM16,11h2v1h-2zM11,12h1v1h-1zM15,12h2v1h-2zM11,13h1v1h-1zM15,13h2v1h-2zM15,14h2v1h-2zM12,15h3v1h-3zM13,16h1v1h-1zM8,26h2v1h-2z" />
-            </svg>
-            <h1>THE LIFE SNAKE</h1>
-            <p class="subtitle">"A vida cobra"</p>
+                </g>
+                </svg>
+                </div>
+                <p class="subtitle">"A vida cobra"</p>
             <input id="playerNameInput" type="text" placeholder="JOGADOR" maxlength="10">
 
             <div class="speed-selector">
@@ -439,14 +520,15 @@
             </div>
 
             <button id="btnStart">START</button>
+            </div>
 
             <div id="rankingBox">
-                <h3>--- MELHORES NA COBRINHA ---</h3>
+                <h3>MELHORES NA COBRINHA</h3>
                 <div id="rankingList"></div>
             </div>
 
             <div id="scrapBox">
-                <h3>--- SCRAPS ---</h3>
+                <h3>SCRAPS</h3>
                 <div class="scrap-inputs">
                     <input type="text" id="scrapName" placeholder="NOME" maxlength="10" autocomplete="off">
                     <input type="text" id="scrapText" placeholder="MENSAGEM..." maxlength="75" autocomplete="off">
@@ -919,7 +1001,8 @@
             sorted.forEach((r, idx) => {
                 const div = document.createElement('div');
                 div.className = 'rank-item';
-                div.innerHTML = `<span>#${idx + 1} ${r.name}</span><span>${String(r.score).padStart(3, '0')}</span>`;
+                if (idx === 0) div.classList.add('rank-ouro');
+                div.innerHTML = `<span>${idx === 0 ? '♛ ' : ''}${idx + 1} ${r.name}</span><span>${String(r.score).padStart(3, '0')}</span>`;
                 listEl.appendChild(div);
             });
         }
